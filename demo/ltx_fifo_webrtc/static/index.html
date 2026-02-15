@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LTX-2 FIFO Realtime Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Realtime LTX-2 + FIFO</p>
+          <h1>Infinite, Consistent Video Stream</h1>
+          <p class="subtitle">
+            15 FPS streaming with live prompt injection, image/video references, and WebRTC delivery.
+          </p>
+        </div>
+        <div class="status" id="status">Disconnected</div>
+      </header>
+
+      <main class="layout">
+        <section class="viewer">
+          <video id="remoteVideo" autoplay playsinline muted></video>
+          <img id="mjpegStream" alt="MJPEG stream" />
+          <div class="overlay">
+            <span id="streamInfo">Awaiting stream…</span>
+          </div>
+        </section>
+
+        <section class="controls">
+          <div class="card">
+            <h2>Mode</h2>
+            <div class="mode-grid">
+              <label><input type="radio" name="mode" value="t2v" checked />Text → Video</label>
+              <label><input type="radio" name="mode" value="i2v" />Image → Video</label>
+              <label><input type="radio" name="mode" value="t+vref" />Text + Video Ref</label>
+              <label><input type="radio" name="mode" value="i+vref" />Image + Video Ref</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Prompt</h2>
+            <textarea id="prompt" rows="5">A slow cinematic pan over a misty forest, soft light, realistic</textarea>
+            <div class="actions">
+              <button id="applyPrompt" class="primary">Apply Prompt</button>
+              <button id="resetStream" class="ghost">Reset Stream</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>References</h2>
+            <div class="upload-row">
+              <div>
+                <label>Image</label>
+                <input id="imageFile" type="file" accept="image/*" />
+                <div class="slider">
+                  <label>Strength <span id="imageStrengthValue">0.8</span></label>
+                  <input id="imageStrength" type="range" min="0.1" max="1" step="0.05" value="0.8" />
+                </div>
+                <button id="uploadImage" class="ghost">Upload Image</button>
+                <div class="hint" id="imageStatus">No image uploaded</div>
+              </div>
+              <div>
+                <label>Video Reference</label>
+                <input id="videoFile" type="file" accept="video/*" />
+                <div class="slider">
+                  <label>Strength <span id="videoStrengthValue">0.6</span></label>
+                  <input id="videoStrength" type="range" min="0.1" max="1" step="0.05" value="0.6" />
+                </div>
+                <button id="uploadVideo" class="ghost">Upload Video</button>
+                <div class="hint" id="videoStatus">No video uploaded</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Streaming</h2>
+            <div class="mode-grid">
+              <label><input type="radio" name="transport" value="webrtc" checked />WebRTC (UDP/TURN)</label>
+              <label><input type="radio" name="transport" value="tcp" />TCP (MJPEG)</label>
+            </div>
+            <div class="actions">
+              <button id="connect" class="primary">Connect WebRTC</button>
+              <button id="disconnect" class="ghost">Disconnect</button>
+            </div>
+            <div class="hint">Tip: connect first, then tweak prompts and references live.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

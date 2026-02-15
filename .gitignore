@@ -1,0 +1,43 @@
+# results
+results/
+
+# checkpoints
+videocrafter_models/
+zeroscope_models/
+opensoraplan_models/
+
+# venvs
+.fifo
+.sora
+.venv
+.env
+.env.*
+.python-version
+
+# others
+taming
+.DS_Store
+__pycache__
+Open-Sora-Plan
+
+# caches / outputs
+cache/
+outputs/
+output/
+tmp/
+logs/
+*.log
+*.cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# model weights / large assets
+**/*.safetensors
+**/*.ckpt
+**/*.pt
+**/*.bin
+
+# huggingface / torch caches
+**/.cache/huggingface/
+**/.cache/torch/

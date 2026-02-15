@@ -1,0 +1,6 @@
+aiohttp>=3.9
+aiortc>=1.5
+av
+numpy
+imageio
+pillow
